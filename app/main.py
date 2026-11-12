@@ -4,7 +4,6 @@ from routes.pokemon_routes import pokemon_bp
 from routes.auth_routes import auth_bp
 from routes.battle_routes import battle_bp
 from config.config import Config
-from pathlib import Path
 
 from config.constants import PokemonStat, PokemonType
 
@@ -19,8 +18,6 @@ app.jinja_env.globals["PokemonStat"] = PokemonStat
 app.jinja_env.globals["PokemonType"] = PokemonType
 
 Session(app)
-
-ruta = Path(app.root_path) / "templates" / "index.html"
 
 if __name__ == "__main__":
     app.run(port=8080, debug=True)
