@@ -1,10 +1,10 @@
 from flask import Blueprint, request, render_template, redirect, url_for
 
-from config.constants import PokemonType
-from forms.battle_from import BattleForm
-from forms.filter_form import PokemonFilterForm
-from config.deps import BATTLE_SERVICE, POKEMON_SERVICE
-from routes.auth_routes import login_requerido
+from app.config.constants import PokemonType
+from app.forms.battle_from import BattleForm
+from app.forms.filter_form import PokemonFilterForm
+from app.config.deps import BATTLE_SERVICE, POKEMON_SERVICE
+from app.routes.auth_routes import login_requerido
 
 pokemon_bp = Blueprint("pokemon_routes", __name__)
 

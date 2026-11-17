@@ -1,6 +1,6 @@
-from repositories.pokemon_repository import PokemonRepository
-from services.pokemon_service import PokemonService
-from services.battle_service import BattleService
+from app.repositories.pokemon_repository import PokemonRepository
+from app.services.pokemon_service import PokemonService
+from app.services.battle_service import BattleService
 
 POKEMON_REPOSITORY = PokemonRepository()
 POKEMON_SERVICE = PokemonService(POKEMON_REPOSITORY)

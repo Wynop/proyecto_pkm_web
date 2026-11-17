@@ -1,4 +1,4 @@
-from models.pokemon_model import Pokemon
+from app.models.pokemon_model import Pokemon
 import json
 from pathlib import Path
 

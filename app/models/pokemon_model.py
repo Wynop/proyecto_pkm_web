@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from models.move_model import Move
+from app.models.move_model import Move
 
 @dataclass
 class Pokemon:

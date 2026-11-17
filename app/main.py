@@ -1,11 +1,11 @@
 from flask import Flask
 from flask_session import Session
-from routes.pokemon_routes import pokemon_bp
-from routes.auth_routes import auth_bp
-from routes.battle_routes import battle_bp
-from config.config import Config
+from app.routes.pokemon_routes import pokemon_bp
+from app.routes.auth_routes import auth_bp
+from app.routes.battle_routes import battle_bp
+from app.config.config import Config
 
-from config.constants import PokemonStat, PokemonType
+from app.config.constants import PokemonStat, PokemonType
 
 app = Flask(__name__, template_folder="templates")
 

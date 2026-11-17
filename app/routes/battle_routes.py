@@ -1,6 +1,6 @@
 from flask import Blueprint, session, render_template
 
-from routes.auth_routes import login_requerido
+from app.routes.auth_routes import login_requerido
 
 battle_bp = Blueprint("battle_routes", __name__)
 

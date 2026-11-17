@@ -1,7 +1,7 @@
 from flask import Blueprint, request, render_template, redirect, url_for, session
 from functools import wraps
 
-from forms.auth_form import LoginForm
+from app.forms.auth_form import LoginForm
 
 auth_bp = Blueprint("auth_routes", __name__)
 
