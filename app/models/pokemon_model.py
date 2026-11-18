@@ -11,6 +11,20 @@ class Pokemon:
     stats: dict[str, int]
     sprites: list[str]
     moves: list[Move]
+    
+    @property
+    def categoria(self) -> str:
+        categorias = {
+            "hp": "Tanque",
+            "attack": "Atacante físico",
+            "defense": "Defensor físico",
+            "special-attack": "Atacante especial",
+            "special-defense": "Defensor especial",
+            "speed": "Velocista"
+        }
+
+        stat_max = max(self.stats, key=self.stats.get)
+        return categorias.get(stat_max, "Desconocido")
 
     @classmethod
     def from_dict(self, pkm: dict) -> "Pokemon":
@@ -24,6 +38,15 @@ class Pokemon:
             sprites=list(pkm["sprites"].values()),
             moves=[Move(**m) for m in pkm["moves"]],
         )
+    
+@dataclass
+class BattlePokemon:
+    pkm: Pokemon
+    current_hp: int
+    move_set: list[Move]
+    
+    def __getattr__(self, name):
+        return getattr(self.pkm, name)
 
 
 

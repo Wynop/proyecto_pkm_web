@@ -1,7 +1,5 @@
 import random
 
-from flask import session
-
 class BattleService:
 
     def __init__(self, pkm_service):
@@ -11,7 +9,7 @@ class BattleService:
     def battle_random(self, pkm):
         
         if not pkm:
-            return [False, "You must enter a Pokémon name."]
+            return ("You must enter a Pokémon name.", False)
         
         data = self.pkm_service.get_all_pkm()
         battle_data = []
@@ -22,7 +20,7 @@ class BattleService:
                 break
         
         if len(battle_data) == 0:
-            return [False, "That Pokémon does not exist."]
+            return ("That Pokémon does not exist.", False)
         
         battle_data[0].moves = random.sample(battle_data[0].moves, 4)
     
@@ -33,7 +31,5 @@ class BattleService:
                 battle_data.append(pkm_rand)
                 break
         
-        session["battle"] = battle_data
-        
-        return [True, battle_data]
+        return (battle_data, True)
     

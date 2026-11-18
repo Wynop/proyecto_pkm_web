@@ -1,4 +1,4 @@
-from flask import Blueprint, request, render_template, redirect, url_for
+from flask import Blueprint, request, render_template, redirect, url_for, session
 
 from app.config.constants import PokemonType
 from app.forms.battle_from import BattleForm
@@ -28,11 +28,12 @@ def pkm_list():
             battleGen = BATTLE_SERVICE.battle_random(
                 battle_form.pokemon.data.lower()
             )
+            session["battle"] = battleGen[0]
 
-            if battleGen[0]:
+            if battleGen[1]:
                 return redirect(url_for("battle_routes.battle"))
 
-            errorBattle = battleGen[1]
+            errorBattle = battleGen[0]
 
         elif filter_form.submit.data and filter_form.validate():
             filterName = filter_form.pokemon.data.lower() if filter_form.pokemon.data else ""
