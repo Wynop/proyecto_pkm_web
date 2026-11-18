@@ -1,4 +1,5 @@
 import random
+from app.models.pokemon_model import BattlePokemon
 
 class BattleService:
 
@@ -16,20 +17,34 @@ class BattleService:
         
         for item in data:
             if item.name.lower() == pkm:
-                battle_data.append(item)
+                battle_data.append(
+                    BattlePokemon(
+                        pkm=item,
+                        current_hp=item.stats["hp"],
+                        move_set=random.sample(item.moves, 4)
+                        ))
                 break
         
         if len(battle_data) == 0:
             return ("That Pokémon does not exist.", False)
-        
-        battle_data[0].moves = random.sample(battle_data[0].moves, 4)
     
         while True:
             pkm_rand = random.choice(data)
         
             if pkm_rand.name != battle_data[0].name:
-                battle_data.append(pkm_rand)
+                battle_data.append(
+                    BattlePokemon(
+                        pkm=pkm_rand,
+                        current_hp=pkm_rand.stats["hp"],
+                        move_set=random.sample(pkm_rand.moves, 4)
+                    )
+                )
                 break
         
         return (battle_data, True)
+
+    def attack(self, move):
+
+        return None
+
     

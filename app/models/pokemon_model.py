@@ -27,8 +27,8 @@ class Pokemon:
         return categorias.get(stat_max, "Desconocido")
 
     @classmethod
-    def from_dict(self, pkm: dict) -> "Pokemon":
-        return self(
+    def from_dict(cls, pkm: dict) -> "Pokemon":
+        return cls(
             id=pkm["id"],
             name=pkm["name"],
             height=pkm["height"],
@@ -38,15 +38,29 @@ class Pokemon:
             sprites=list(pkm["sprites"].values()),
             moves=[Move(**m) for m in pkm["moves"]],
         )
+
+    @classmethod
+    def valid_move(cls, input):
+        for move in cls.moves:
+            if move.name == input:
+                return True
+        return False
     
 @dataclass
 class BattlePokemon:
     pkm: Pokemon
-    current_hp: int
-    move_set: list[Move]
+    current_hp: int 
+    move_set: list[Move] | None = None
     
     def __getattr__(self, name):
+        pkm = self.__dict__.get("pkm")
+
+        if pkm is None:
+            raise AttributeError(name)
+
         return getattr(self.pkm, name)
+
+    
 
 
 

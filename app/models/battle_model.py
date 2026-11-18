@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from app.models.move_model import Move
 from app.models.pokemon_model import Pokemon
 
 
@@ -9,8 +8,8 @@ class _Participants:
     pkm: Pokemon
 
     @classmethod
-    def from_dict(self, part: dict):
-        return self(
+    def from_dict(cls, part: dict):
+        return cls(
             name=part["trainer"],
             pkm=Pokemon.from_dict(part["pokemon"]),
         )
@@ -26,8 +25,8 @@ class _Turn:
     remaining_hp: int
 
     @classmethod
-    def from_dict(self, turn: dict):
-        return self(
+    def from_dict(cls, turn: dict):
+        return cls(
             number=turn["number"],
             attacker=turn["attacker"],
             move=turn["move"],
@@ -41,11 +40,22 @@ class _Turn:
 class Battle:
     participants: list[_Participants]
     turns: list[_Turn]
-    winner: str | None
+    winner: str | None = None
 
     @classmethod
-    def from_dict(self, btt: dict):
-        return self(
+    def attack(cls, move_name):
+        if not cls.participants[0].pkm.valid_move(move_name):
+            return False
+            
+
+    @classmethod
+    def is_over(cls):
+        return True
+
+
+    @classmethod
+    def from_dict(cls, btt: dict):
+        return cls(
             participants=[
                 _Participants.from_dict(p)
                 for p in btt["participants"]
@@ -56,3 +66,5 @@ class Battle:
             ],
             winner=btt.get("winner")
         )
+
+    
