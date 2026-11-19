@@ -43,15 +43,19 @@ class Pokemon:
     def valid_move(cls, input):
         for move in cls.moves:
             if move.name == input:
-                return True
-        return False
+                return (move, True)
+        return (None, False)
     
-@dataclass
 class BattlePokemon:
     pkm: Pokemon
-    current_hp: int 
+    current_hp: int
     move_set: list[Move] | None = None
-    
+
+    def __init__(self, pkm: Pokemon, move_set: list[Move] | None = None):
+        self.pkm = pkm
+        self.current_hp = pkm.stats.get("hp", 0)
+        self.move_set = move_set
+
     def __getattr__(self, name):
         pkm = self.__dict__.get("pkm")
 

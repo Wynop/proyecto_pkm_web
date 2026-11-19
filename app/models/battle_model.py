@@ -1,17 +1,18 @@
 from dataclasses import dataclass
-from app.models.pokemon_model import Pokemon
+from app.models.pokemon_model import BattlePokemon
+from app.util.battle_util import calc_damage
 
 
 @dataclass
 class _Participants:
     name: str
-    pkm: Pokemon
+    pkm: BattlePokemon
 
     @classmethod
     def from_dict(cls, part: dict):
         return cls(
             name=part["trainer"],
-            pkm=Pokemon.from_dict(part["pokemon"]),
+            pkm=BattlePokemon.from_dict(part["pokemon"]),
         )
 
 
@@ -44,8 +45,11 @@ class Battle:
 
     @classmethod
     def attack(cls, move_name):
-        if not cls.participants[0].pkm.valid_move(move_name):
-            return False
+        move = cls.participants[0].pkm.valid_move(move_name)
+        if not move[1]:
+            return (f'${cls.participants[0].pkm.name} no sabe como usar ${move_name}.', False)
+        
+        damage = calc_damage(move[0], )
             
 
     @classmethod

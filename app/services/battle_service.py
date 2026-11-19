@@ -20,7 +20,6 @@ class BattleService:
                 battle_data.append(
                     BattlePokemon(
                         pkm=item,
-                        current_hp=item.stats["hp"],
                         move_set=random.sample(item.moves, 4)
                         ))
                 break
@@ -35,7 +34,6 @@ class BattleService:
                 battle_data.append(
                     BattlePokemon(
                         pkm=pkm_rand,
-                        current_hp=pkm_rand.stats["hp"],
                         move_set=random.sample(pkm_rand.moves, 4)
                     )
                 )
