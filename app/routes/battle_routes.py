@@ -25,5 +25,4 @@ def battle():
         "battle.html",
         pkmAtq=battle_data[0],
         pkmDef=battle_data[1],
-        pkmAtqMoves=battle_data[0].move_set
     )

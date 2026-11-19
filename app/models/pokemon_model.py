@@ -47,22 +47,24 @@ class Pokemon:
         return (None, False)
     
 class BattlePokemon:
-    pkm: Pokemon
-    current_hp: int
-    move_set: list[Move] | None = None
 
     def __init__(self, pkm: Pokemon, move_set: list[Move] | None = None):
         self.pkm = pkm
         self.current_hp = pkm.stats.get("hp", 0)
         self.move_set = move_set
 
-    def __getattr__(self, name):
-        pkm = self.__dict__.get("pkm")
+    @classmethod
+    def from_dict(cls, data: dict) -> "BattlePokemon":
+        pokemon = Pokemon.from_dict(data["pkm"])
 
-        if pkm is None:
-            raise AttributeError(name)
+        return cls(
+            pkm=pokemon,
+            current_hp=data["current_hp"],
+            move_set=[
+                Move(**move) for move in data["move_set"]
+            ] if data.get("move_set") is not None else None
+        )
 
-        return getattr(self.pkm, name)
 
     
 

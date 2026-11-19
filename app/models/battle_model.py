@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from app.models.pokemon_model import BattlePokemon
-from app.util.battle_util import calc_damage
+from app.util.battle_util import calc_damage, calc_fastest
 
 
 @dataclass
@@ -45,16 +45,22 @@ class Battle:
 
     @classmethod
     def attack(cls, move_name):
-        move = cls.participants[0].pkm.valid_move(move_name)
+        move = cls.participants[0].pkm.pkm.valid_move(move_name)
         if not move[1]:
             return (f'${cls.participants[0].pkm.name} no sabe como usar ${move_name}.', False)
-        
-        damage = calc_damage(move[0], )
+
+        if calc_fastest(cls.participants[0].pkm, cls.participants[1].pkm) == 0:
+            damage = calc_damage(move[0], )
             
 
     @classmethod
     def is_over(cls):
-        return True
+        if cls.participants[0].pkm.current_hp == 0:
+            return (0,True)
+        elif cls.participants[1].pkm.current_hp == 0:
+            return (1,True)
+
+        return (None, False)
 
 
     @classmethod

@@ -27,11 +27,15 @@
     <img class="atqSprite" src="{{pkmAtq.sprites[1]}}" alt="{{ pkmAtq.name }}">
   </section>
   <section class="msg">
-    <p>Welcome {{ session["name"] }}</p>
-    <p>Ready for Battle?</p>
+    {% if mgs %}
+      <p>{{msg}}</p>
+    {% else %}
+      <p>Welcome {{ session["name"] }}</p>
+      <p>Ready for Battle?</p>
+    {% endif %}
   </section>
   <section class="menu">
-    {% for move in pkmAtqMoves %}
+    {% for move in pkmAtq.move_set %}
     <article class="bg-{{move.type}}">
         <div class="icon bg-img-{{move.type}}" alt="atq type icon"></div>
         <div class="atqInfo">
