@@ -1,10 +1,7 @@
 from dataclasses import dataclass, asdict
 from app.models.pokemon_model import BattlePokemon
-from app.util.battle_util import calc_damage, calc_fastest
+from app.util.battle_util import calc_fastest
 import random
-from pathlib import Path
-from datetime import datetime
-import json
 
 
 @dataclass
@@ -147,21 +144,5 @@ class Battle:
                 case None:
                     output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} no puede usar {turn.move}.')
         return output
-    
-    def save(self):
-        path = Path(__file__).resolve().parents[2] / "data" / "logs"
-        path.mkdir(parents=True, exist_ok=True)
-
-        trainer = self.participants[0].name
-        pokemon = self.participants[0].pkm.pkm.name
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-
-        file_path = path / f"{timestamp}_{trainer}_{pokemon}.json"
-
-        with open(file_path, "w", encoding="utf-8") as file:
-            json.dump(self.to_dict(), file, indent=4, ensure_ascii=False)
-
-        print("Guardado en:", file_path)
-        return file_path
 
     

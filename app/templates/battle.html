@@ -61,7 +61,12 @@
   <section class="menu">
     {% if over %}
       <h2>La batalla ha finalizado. Ha ganado {{over}} !!!</h2>
-      <a class="" href="{{ url_for('auth_routes.index') }}"> End the Battle </a>
+      <a class="" href="{{ url_for('pokemon_routes.pkm_list') }}"> Return to PkmList </a>
+      <form action="{{ url_for('pokemon_routes.pkm_list') }}" method="POST">
+          {{ battle_form.hidden_tag() }}
+          {{ battle_form.pokemon() }}
+          {{ battle_form.submit() }}
+      </form>
     {% else %}
       {% for move in pkmAtq.move_set %}
       <form action="{{ url_for('battle_routes.battle') }}" method="POST">

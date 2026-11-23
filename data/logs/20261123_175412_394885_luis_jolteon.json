@@ -1,15 +1,15 @@
 {
     "participants": [
         {
-            "trainer": "aaa",
+            "trainer": "luis",
             "pokemon": {
                 "pkm": {
-                    "id": 136,
-                    "name": "flareon",
-                    "height": 9,
-                    "weight": 250,
+                    "id": 135,
+                    "name": "jolteon",
+                    "height": 8,
+                    "weight": 245,
                     "types": [
-                        "fire"
+                        "electric"
                     ],
                     "stats": [
                         {
@@ -18,7 +18,7 @@
                         },
                         {
                             "name": "attack",
-                            "value": 130
+                            "value": 65
                         },
                         {
                             "name": "defense",
@@ -26,57 +26,64 @@
                         },
                         {
                             "name": "special-attack",
-                            "value": 95
-                        },
-                        {
-                            "name": "special-defense",
                             "value": 110
                         },
                         {
+                            "name": "special-defense",
+                            "value": 95
+                        },
+                        {
                             "name": "speed",
-                            "value": 65
+                            "value": 130
                         }
                     ],
                     "sprites": {
-                        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png",
-                        "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/136.png",
-                        "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/136.png",
-                        "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/136.png"
+                        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png",
+                        "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/135.png",
+                        "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/135.png",
+                        "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/135.png"
                     },
                     "moves": [
                         {
-                            "name": "giga-impact",
-                            "url": "https://pokeapi.co/api/v2/move/416/",
-                            "accuracy": 90,
-                            "power": 150,
+                            "name": "body-slam",
+                            "url": "https://pokeapi.co/api/v2/move/34/",
+                            "accuracy": 100,
+                            "power": 85,
                             "type": "normal"
                         },
                         {
-                            "name": "temper-flare",
-                            "url": "https://pokeapi.co/api/v2/move/915/",
+                            "name": "thunderbolt",
+                            "url": "https://pokeapi.co/api/v2/move/85/",
                             "accuracy": 100,
-                            "power": 75,
-                            "type": "fire"
-                        },
-                        {
-                            "name": "hidden-power",
-                            "url": "https://pokeapi.co/api/v2/move/237/",
-                            "accuracy": 100,
-                            "power": 60,
-                            "type": "normal"
-                        },
-                        {
-                            "name": "double-kick",
-                            "url": "https://pokeapi.co/api/v2/move/24/",
-                            "accuracy": 100,
-                            "power": 30,
-                            "type": "fighting"
+                            "power": 90,
+                            "type": "electric"
                         },
                         {
                             "name": "double-edge",
                             "url": "https://pokeapi.co/api/v2/move/38/",
                             "accuracy": 100,
                             "power": 120,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "strength",
+                            "url": "https://pokeapi.co/api/v2/move/70/",
+                            "accuracy": 100,
+                            "power": 80,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "hyper-beam",
+                            "url": "https://pokeapi.co/api/v2/move/63/",
+                            "accuracy": 90,
+                            "power": 150,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "tackle",
+                            "url": "https://pokeapi.co/api/v2/move/33/",
+                            "accuracy": 100,
+                            "power": 40,
                             "type": "normal"
                         },
                         {
@@ -87,63 +94,56 @@
                             "type": "normal"
                         },
                         {
-                            "name": "stored-power",
-                            "url": "https://pokeapi.co/api/v2/move/500/",
-                            "accuracy": 100,
-                            "power": 20,
-                            "type": "psychic"
+                            "name": "shock-wave",
+                            "url": "https://pokeapi.co/api/v2/move/351/",
+                            "accuracy": null,
+                            "power": 60,
+                            "type": "electric"
                         },
                         {
-                            "name": "secret-power",
-                            "url": "https://pokeapi.co/api/v2/move/290/",
-                            "accuracy": 100,
-                            "power": 70,
-                            "type": "normal"
+                            "name": "thunder-fang",
+                            "url": "https://pokeapi.co/api/v2/move/422/",
+                            "accuracy": 95,
+                            "power": 65,
+                            "type": "electric"
                         },
                         {
-                            "name": "overheat",
-                            "url": "https://pokeapi.co/api/v2/move/315/",
-                            "accuracy": 90,
-                            "power": 130,
-                            "type": "fire"
-                        },
-                        {
-                            "name": "pay-day",
-                            "url": "https://pokeapi.co/api/v2/move/6/",
+                            "name": "discharge",
+                            "url": "https://pokeapi.co/api/v2/move/435/",
                             "accuracy": 100,
-                            "power": 40,
-                            "type": "normal"
+                            "power": 80,
+                            "type": "electric"
                         }
                     ]
                 },
-                "current_hp": 0,
+                "current_hp": 3,
                 "move_set": [
                     {
-                        "name": "pay-day",
-                        "url": "https://pokeapi.co/api/v2/move/6/",
+                        "name": "discharge",
+                        "url": "https://pokeapi.co/api/v2/move/435/",
                         "accuracy": 100,
-                        "power": 40,
-                        "type": "normal"
+                        "power": 80,
+                        "type": "electric"
                     },
                     {
-                        "name": "secret-power",
-                        "url": "https://pokeapi.co/api/v2/move/290/",
+                        "name": "thunderbolt",
+                        "url": "https://pokeapi.co/api/v2/move/85/",
                         "accuracy": 100,
-                        "power": 70,
-                        "type": "normal"
-                    },
-                    {
-                        "name": "double-edge",
-                        "url": "https://pokeapi.co/api/v2/move/38/",
-                        "accuracy": 100,
-                        "power": 120,
-                        "type": "normal"
+                        "power": 90,
+                        "type": "electric"
                     },
                     {
                         "name": "take-down",
                         "url": "https://pokeapi.co/api/v2/move/36/",
                         "accuracy": 85,
                         "power": 90,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "hyper-beam",
+                        "url": "https://pokeapi.co/api/v2/move/63/",
+                        "accuracy": 90,
+                        "power": 150,
                         "type": "normal"
                     }
                 ]
@@ -265,21 +265,21 @@
                         }
                     ]
                 },
-                "current_hp": 26,
+                "current_hp": 0,
                 "move_set": [
-                    {
-                        "name": "strength",
-                        "url": "https://pokeapi.co/api/v2/move/70/",
-                        "accuracy": 100,
-                        "power": 80,
-                        "type": "normal"
-                    },
                     {
                         "name": "brine",
                         "url": "https://pokeapi.co/api/v2/move/362/",
                         "accuracy": 100,
                         "power": 65,
                         "type": "water"
+                    },
+                    {
+                        "name": "strength",
+                        "url": "https://pokeapi.co/api/v2/move/70/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "normal"
                     },
                     {
                         "name": "water-gun",
@@ -289,11 +289,11 @@
                         "type": "water"
                     },
                     {
-                        "name": "shadow-ball",
-                        "url": "https://pokeapi.co/api/v2/move/247/",
+                        "name": "bite",
+                        "url": "https://pokeapi.co/api/v2/move/44/",
                         "accuracy": 100,
-                        "power": 80,
-                        "type": "ghost"
+                        "power": 60,
+                        "type": "dark"
                     }
                 ]
             }
@@ -303,51 +303,91 @@
         {
             "number": 1,
             "attacker": 0,
-            "move": "double-edge",
+            "move": "take-down",
             "hit": true,
-            "damage": 47,
-            "remaining_hp": 83
+            "damage": 45,
+            "remaining_hp": 85
         },
         {
             "number": 2,
             "attacker": 1,
-            "move": "shadow-ball",
+            "move": "water-gun",
             "hit": true,
-            "damage": 27,
-            "remaining_hp": 38
+            "damage": 16,
+            "remaining_hp": 49
         },
         {
             "number": 3,
             "attacker": 0,
-            "move": "double-edge",
+            "move": "take-down",
             "hit": true,
-            "damage": 31,
-            "remaining_hp": 52
+            "damage": 28,
+            "remaining_hp": 57
         },
         {
             "number": 4,
             "attacker": 1,
-            "move": "water-gun",
+            "move": "strength",
             "hit": true,
-            "damage": 30,
-            "remaining_hp": 8
+            "damage": 17,
+            "remaining_hp": 32
         },
         {
             "number": 5,
             "attacker": 0,
-            "move": "double-edge",
+            "move": "take-down",
             "hit": true,
-            "damage": 26,
-            "remaining_hp": 26
+            "damage": 20,
+            "remaining_hp": 37
         },
         {
             "number": 6,
             "attacker": 1,
-            "move": "shadow-ball",
+            "move": "brine",
             "hit": true,
-            "damage": 10,
+            "damage": 13,
+            "remaining_hp": 19
+        },
+        {
+            "number": 7,
+            "attacker": 0,
+            "move": "take-down",
+            "hit": true,
+            "damage": 19,
+            "remaining_hp": 18
+        },
+        {
+            "number": 8,
+            "attacker": 1,
+            "move": "bite",
+            "hit": true,
+            "damage": 11,
+            "remaining_hp": 8
+        },
+        {
+            "number": 9,
+            "attacker": 0,
+            "move": "take-down",
+            "hit": true,
+            "damage": 12,
+            "remaining_hp": 6
+        },
+        {
+            "number": 10,
+            "attacker": 1,
+            "move": "water-gun",
+            "hit": true,
+            "damage": 5,
+            "remaining_hp": 3
+        },
+        {
+            "number": 11,
+            "attacker": 0,
+            "move": "thunderbolt",
+            "hit": true,
+            "damage": 20,
             "remaining_hp": 0
         }
     ],
-    "winner": 1
+    "winner": 0
 }

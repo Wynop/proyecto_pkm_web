@@ -1,12 +1,13 @@
 import random
-from app.services.pokemon_service import PokemonService
+from app.config.deps import PokemonService, ToJsonRepository
 from app.models.pokemon_model import BattlePokemon, Pokemon
 from app.models.battle_model import Battle
 
 class BattleService:
 
-    def __init__(self, pkm_service : PokemonService):
+    def __init__(self, pkm_service : PokemonService , json_repository : ToJsonRepository):
         self.pkm_service = pkm_service
+        self.json_repository = json_repository 
 
 
     def battle_random(self, pkm):
@@ -45,7 +46,10 @@ class BattleService:
 
     def play_turn(self, battle: Battle, move_name : str):
         if battle.winner is None:
-            return battle.attack(move_name)
+            return (battle.attack(move_name), True)
         else:
-            return battle
+            return (battle, False)
+
+    def battle_tojson(self, battle: Battle):
+        self.json_repository.save_battle_json(battle)
     
