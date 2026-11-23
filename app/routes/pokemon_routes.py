@@ -5,6 +5,7 @@ from app.forms.battle_from import BattleForm
 from app.forms.filter_form import PokemonFilterForm
 from app.config.deps import BATTLE_SERVICE, POKEMON_SERVICE
 from app.routes.auth_routes import login_requerido
+from app.models.battle_model import Battle, _Participants
 
 pokemon_bp = Blueprint("pokemon_routes", __name__)
 
@@ -28,7 +29,8 @@ def pkm_list():
             battleGen = BATTLE_SERVICE.battle_random(
                 battle_form.pokemon.data.lower()
             )
-            session["battle"] = battleGen[0]
+            
+            session["battle"] = Battle([_Participants(session.get('name'), battleGen[0][0]),_Participants('CPU', battleGen[0][1])], [])
 
             if battleGen[1]:
                 return redirect(url_for("battle_routes.battle"))

@@ -1,0 +1,353 @@
+{
+    "participants": [
+        {
+            "trainer": "aaa",
+            "pokemon": {
+                "pkm": {
+                    "id": 136,
+                    "name": "flareon",
+                    "height": 9,
+                    "weight": 250,
+                    "types": [
+                        "fire"
+                    ],
+                    "stats": [
+                        {
+                            "name": "hp",
+                            "value": 65
+                        },
+                        {
+                            "name": "attack",
+                            "value": 130
+                        },
+                        {
+                            "name": "defense",
+                            "value": 60
+                        },
+                        {
+                            "name": "special-attack",
+                            "value": 95
+                        },
+                        {
+                            "name": "special-defense",
+                            "value": 110
+                        },
+                        {
+                            "name": "speed",
+                            "value": 65
+                        }
+                    ],
+                    "sprites": {
+                        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png",
+                        "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/136.png",
+                        "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/136.png",
+                        "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/136.png"
+                    },
+                    "moves": [
+                        {
+                            "name": "giga-impact",
+                            "url": "https://pokeapi.co/api/v2/move/416/",
+                            "accuracy": 90,
+                            "power": 150,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "temper-flare",
+                            "url": "https://pokeapi.co/api/v2/move/915/",
+                            "accuracy": 100,
+                            "power": 75,
+                            "type": "fire"
+                        },
+                        {
+                            "name": "hidden-power",
+                            "url": "https://pokeapi.co/api/v2/move/237/",
+                            "accuracy": 100,
+                            "power": 60,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "double-kick",
+                            "url": "https://pokeapi.co/api/v2/move/24/",
+                            "accuracy": 100,
+                            "power": 30,
+                            "type": "fighting"
+                        },
+                        {
+                            "name": "double-edge",
+                            "url": "https://pokeapi.co/api/v2/move/38/",
+                            "accuracy": 100,
+                            "power": 120,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "take-down",
+                            "url": "https://pokeapi.co/api/v2/move/36/",
+                            "accuracy": 85,
+                            "power": 90,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "stored-power",
+                            "url": "https://pokeapi.co/api/v2/move/500/",
+                            "accuracy": 100,
+                            "power": 20,
+                            "type": "psychic"
+                        },
+                        {
+                            "name": "secret-power",
+                            "url": "https://pokeapi.co/api/v2/move/290/",
+                            "accuracy": 100,
+                            "power": 70,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "overheat",
+                            "url": "https://pokeapi.co/api/v2/move/315/",
+                            "accuracy": 90,
+                            "power": 130,
+                            "type": "fire"
+                        },
+                        {
+                            "name": "pay-day",
+                            "url": "https://pokeapi.co/api/v2/move/6/",
+                            "accuracy": 100,
+                            "power": 40,
+                            "type": "normal"
+                        }
+                    ]
+                },
+                "current_hp": 0,
+                "move_set": [
+                    {
+                        "name": "pay-day",
+                        "url": "https://pokeapi.co/api/v2/move/6/",
+                        "accuracy": 100,
+                        "power": 40,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "secret-power",
+                        "url": "https://pokeapi.co/api/v2/move/290/",
+                        "accuracy": 100,
+                        "power": 70,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "double-edge",
+                        "url": "https://pokeapi.co/api/v2/move/38/",
+                        "accuracy": 100,
+                        "power": 120,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "take-down",
+                        "url": "https://pokeapi.co/api/v2/move/36/",
+                        "accuracy": 85,
+                        "power": 90,
+                        "type": "normal"
+                    }
+                ]
+            }
+        },
+        {
+            "trainer": "CPU",
+            "pokemon": {
+                "pkm": {
+                    "id": 134,
+                    "name": "vaporeon",
+                    "height": 10,
+                    "weight": 290,
+                    "types": [
+                        "water"
+                    ],
+                    "stats": [
+                        {
+                            "name": "hp",
+                            "value": 130
+                        },
+                        {
+                            "name": "attack",
+                            "value": 65
+                        },
+                        {
+                            "name": "defense",
+                            "value": 60
+                        },
+                        {
+                            "name": "special-attack",
+                            "value": 110
+                        },
+                        {
+                            "name": "special-defense",
+                            "value": 95
+                        },
+                        {
+                            "name": "speed",
+                            "value": 65
+                        }
+                    ],
+                    "sprites": {
+                        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/134.png",
+                        "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/134.png",
+                        "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/134.png",
+                        "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/134.png"
+                    },
+                    "moves": [
+                        {
+                            "name": "hyper-beam",
+                            "url": "https://pokeapi.co/api/v2/move/63/",
+                            "accuracy": 90,
+                            "power": 150,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "water-gun",
+                            "url": "https://pokeapi.co/api/v2/move/55/",
+                            "accuracy": 100,
+                            "power": 40,
+                            "type": "water"
+                        },
+                        {
+                            "name": "headbutt",
+                            "url": "https://pokeapi.co/api/v2/move/29/",
+                            "accuracy": 100,
+                            "power": 70,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "echoed-voice",
+                            "url": "https://pokeapi.co/api/v2/move/497/",
+                            "accuracy": 100,
+                            "power": 40,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "mud-slap",
+                            "url": "https://pokeapi.co/api/v2/move/189/",
+                            "accuracy": 100,
+                            "power": 20,
+                            "type": "ground"
+                        },
+                        {
+                            "name": "hydro-pump",
+                            "url": "https://pokeapi.co/api/v2/move/56/",
+                            "accuracy": 80,
+                            "power": 110,
+                            "type": "water"
+                        },
+                        {
+                            "name": "strength",
+                            "url": "https://pokeapi.co/api/v2/move/70/",
+                            "accuracy": 100,
+                            "power": 80,
+                            "type": "normal"
+                        },
+                        {
+                            "name": "brine",
+                            "url": "https://pokeapi.co/api/v2/move/362/",
+                            "accuracy": 100,
+                            "power": 65,
+                            "type": "water"
+                        },
+                        {
+                            "name": "bite",
+                            "url": "https://pokeapi.co/api/v2/move/44/",
+                            "accuracy": 100,
+                            "power": 60,
+                            "type": "dark"
+                        },
+                        {
+                            "name": "shadow-ball",
+                            "url": "https://pokeapi.co/api/v2/move/247/",
+                            "accuracy": 100,
+                            "power": 80,
+                            "type": "ghost"
+                        }
+                    ]
+                },
+                "current_hp": 26,
+                "move_set": [
+                    {
+                        "name": "strength",
+                        "url": "https://pokeapi.co/api/v2/move/70/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "brine",
+                        "url": "https://pokeapi.co/api/v2/move/362/",
+                        "accuracy": 100,
+                        "power": 65,
+                        "type": "water"
+                    },
+                    {
+                        "name": "water-gun",
+                        "url": "https://pokeapi.co/api/v2/move/55/",
+                        "accuracy": 100,
+                        "power": 40,
+                        "type": "water"
+                    },
+                    {
+                        "name": "shadow-ball",
+                        "url": "https://pokeapi.co/api/v2/move/247/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "ghost"
+                    }
+                ]
+            }
+        }
+    ],
+    "turns": [
+        {
+            "number": 1,
+            "attacker": 0,
+            "move": "double-edge",
+            "hit": true,
+            "damage": 47,
+            "remaining_hp": 83
+        },
+        {
+            "number": 2,
+            "attacker": 1,
+            "move": "shadow-ball",
+            "hit": true,
+            "damage": 27,
+            "remaining_hp": 38
+        },
+        {
+            "number": 3,
+            "attacker": 0,
+            "move": "double-edge",
+            "hit": true,
+            "damage": 31,
+            "remaining_hp": 52
+        },
+        {
+            "number": 4,
+            "attacker": 1,
+            "move": "water-gun",
+            "hit": true,
+            "damage": 30,
+            "remaining_hp": 8
+        },
+        {
+            "number": 5,
+            "attacker": 0,
+            "move": "double-edge",
+            "hit": true,
+            "damage": 26,
+            "remaining_hp": 26
+        },
+        {
+            "number": 6,
+            "attacker": 1,
+            "move": "shadow-ball",
+            "hit": true,
+            "damage": 10,
+            "remaining_hp": 0
+        }
+    ],
+    "winner": 1
+}

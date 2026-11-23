@@ -1,9 +1,11 @@
 import random
-from app.models.pokemon_model import BattlePokemon
+from app.services.pokemon_service import PokemonService
+from app.models.pokemon_model import BattlePokemon, Pokemon
+from app.models.battle_model import Battle
 
 class BattleService:
 
-    def __init__(self, pkm_service):
+    def __init__(self, pkm_service : PokemonService):
         self.pkm_service = pkm_service
 
 
@@ -12,7 +14,7 @@ class BattleService:
         if not pkm:
             return ("You must enter a Pokémon name.", False)
         
-        data = self.pkm_service.get_all_pkm()
+        data : list[Pokemon] = self.pkm_service.get_all_pkm()
         battle_data = []
         
         for item in data:
@@ -30,7 +32,7 @@ class BattleService:
         while True:
             pkm_rand = random.choice(data)
         
-            if pkm_rand.name != battle_data[0].name:
+            if pkm_rand.name != battle_data[0].pkm.name:
                 battle_data.append(
                     BattlePokemon(
                         pkm=pkm_rand,
@@ -41,8 +43,9 @@ class BattleService:
         
         return (battle_data, True)
 
-    def attack(self, move):
-
-        return None
-
+    def play_turn(self, battle: Battle, move_name : str):
+        if battle.winner is None:
+            return battle.attack(move_name)
+        else:
+            return battle
     

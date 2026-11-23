@@ -1,6 +1,8 @@
+from app.repositories.pokemon_repository import PokemonRepository
+
 class PokemonService:
 
-    def __init__(self, repo):
+    def __init__(self, repo: PokemonRepository):
             self.repo = repo
 
     def get_all_pkm(self):

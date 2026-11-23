@@ -6,7 +6,7 @@
   grid-template-rows: v.$s-xl 3fr 1fr 6fr;
   grid-column-gap: 0px;
   grid-row-gap: 0px;
-  
+
   padding: 0px;
   padding-top: v.$s-xl;
   background-color: v.$c-N3;
@@ -18,7 +18,6 @@
   position: relative;
   bottom: v.$s-s;
   left: v.$s-s;
-
 }
 .screen {
   aspect-ratio: 16/9;
@@ -26,7 +25,7 @@
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
-  overflow: hidden;
+  overflow: scroll;
 
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -82,14 +81,29 @@
   }
 
   .hpBar {
+    position: relative;
     width: 75%;
-    background-color: v.$c-S3;
     border-radius: 12px;
     border: v.$c-N3 solid 2px;
 
     padding: 0 5px;
     display: flex;
     align-items: center;
+    overflow: hidden;
+
+    &__fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      transition: width 0.5s ease;
+      z-index: 0;
+    }
+
+    span {
+      position: relative;
+      z-index: 1;
+    }
   }
 }
 .msg {
@@ -109,17 +123,31 @@
   display: flex;
   flex-direction: column;
   gap: v.$s-m;
-  article {
+  button {
     height: v.$s-xxl;
+    width: 100%;
     border-radius: v.$s-xl v.$s-m v.$s-m v.$s-xl;
     border: v.$s-m solid v.$c-N2;
 
-    padding: v.$s-m ;
-    display: flex;
-    align-items: center;
-    gap: v.$s-m;
-  }  
-  article:hover{
+    padding: v.$s-m;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      "icono info"
+      "icono detalles";
+    gap: v.$s-s v.$s-m;
+    div {
+      grid-area: icono;
+    }
+    h3 {
+      grid-area: info;
+    }
+    h4 {
+      grid-area: detalles;
+    }
+  }
+  button:hover {
     border: v.$s-m solid v.$c-P1;
   }
 }

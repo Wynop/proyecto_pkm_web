@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 
 @dataclass
 class Move:
@@ -7,3 +7,6 @@ class Move:
     accuracy: int | None
     power: int | None
     type: str
+
+    def to_dict(self):
+        return asdict(self)

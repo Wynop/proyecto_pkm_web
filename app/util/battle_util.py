@@ -1,4 +1,3 @@
-from app.models.pokemon_model import BattlePokemon
 from app.config.constants import TYPE_EFFECTIVENESS
 from app.models.move_model import Move
 import random
@@ -17,17 +16,17 @@ def can_hit(acc: int | None) -> bool:
         return True
     return random.random() * 100 < acc
 
-def calc_damage(move: Move, deffender : BattlePokemon):
+def calc_damage(move: Move, target):
     
     if not can_hit(move.accuracy):
-        return (f'${move.name} ha fallado.', False)
+        return (0, False)
     
-    output = int(move.power / 10 + deffender.current_hp * random.uniform(0.15, 0.30))
+    output = int((move.power / 10 + target.current_hp * random.uniform(0.15, 0.30)) * calc_effectiveness(move.type, target.pkm.types))
     
     return (output, True)
 
-def calc_fastest(pkm0 : BattlePokemon, pkm1 : BattlePokemon):
-    if pkm0.pkm.stats.get('speed') > pkm1.pkm.stats.get('speed'):
+def calc_fastest(pkm0, pkm1):
+    if pkm0.pkm.stats.get('speed') >= pkm1.pkm.stats.get('speed'):
         return 0
     else:
         return 1

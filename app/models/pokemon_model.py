@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from app.models.move_model import Move
+from app.util.battle_util import calc_damage
 
 @dataclass
 class Pokemon:
@@ -38,10 +39,31 @@ class Pokemon:
             sprites=list(pkm["sprites"].values()),
             moves=[Move(**m) for m in pkm["moves"]],
         )
+        
+    def to_dict(self):
+        sprite_names = [
+            "front_default",
+            "back_default",
+            "front_shiny",
+            "back_shiny"
+        ]
 
-    @classmethod
-    def valid_move(cls, input):
-        for move in cls.moves:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "height": self.height,
+            "weight": self.weight,
+            "types": self.types,
+            "stats": [
+                {"name": name, "value": value}
+                for name, value in self.stats.items()
+            ],
+            "sprites": dict(zip(sprite_names, self.sprites)),
+            "moves": [move.to_dict() for move in self.moves]
+        }
+
+    def valid_move(self, input):
+        for move in self.moves:
             if move.name == input:
                 return (move, True)
         return (None, False)
@@ -64,6 +86,43 @@ class BattlePokemon:
                 Move(**move) for move in data["move_set"]
             ] if data.get("move_set") is not None else None
         )
+    def to_dict(self):
+        return {
+            "pkm": self.pkm.to_dict(),
+            "current_hp": self.current_hp,
+            "move_set": (
+                [move.to_dict() for move in self.move_set]
+                if self.move_set is not None
+                else None
+            )
+        }
+    
+    def attack_to(self, target: BattlePokemon, move_name: str | None = None ):
+ 
+        
+        move = self.pkm.valid_move(move_name) 
+        if not move[1]:
+            return ( move_name, None, 0, target.current_hp)
+        else:
+            move = move[0]
+            
+        dmg = calc_damage(move, target)
+        
+        if dmg[1]:
+            target.get_damage(dmg[0])
+            return (move_name, True, dmg[0], target.current_hp)
+        else:
+            return (move_name, False, 0, target.current_hp)
+        
+            
+    def get_damage(self, damage):
+        self.current_hp = self.current_hp - damage
+        
+        if self.current_hp < 0:
+            self.current_hp = 0
+    
+
+        
 
 
     
