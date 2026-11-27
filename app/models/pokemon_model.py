@@ -28,7 +28,7 @@ class Pokemon:
         return categorias.get(stat_max, "Desconocido")
 
     @classmethod
-    def from_dict(cls, pkm: dict) -> "Pokemon":
+    def from_dict(cls, pkm: dict):
         return cls(
             id=pkm["id"],
             name=pkm["name"],
@@ -61,48 +61,47 @@ class Pokemon:
             "sprites": dict(zip(sprite_names, self.sprites)),
             "moves": [move.to_dict() for move in self.moves]
         }
-
-    def valid_move(self, input):
-        for move in self.moves:
-            if move.name == input:
-                return (move, True)
-        return (None, False)
     
 class BattlePokemon:
 
     def __init__(self, pkm: Pokemon, move_set: list[Move] | None = None):
         self.pkm = pkm
-        self.current_hp = pkm.stats.get("hp", 0)
         self.move_set = move_set
+        self.max_hp = pkm.stats.get("hp", 0)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "BattlePokemon":
-        pokemon = Pokemon.from_dict(data["pkm"])
+    def from_dict(cls, data: dict):
+        pokemon = Pokemon.from_dict(data["pokemon"])
 
         return cls(
             pkm=pokemon,
-            current_hp=data["current_hp"],
+            max_hp=data["max_hp"],
             move_set=[
-                Move(**move) for move in data["move_set"]
-            ] if data.get("move_set") is not None else None
+                Move(**move) for move in data["moves"]
+            ] if data.get("moves") is not None else None
         )
     def to_dict(self):
         return {
-            "pkm": self.pkm.to_dict(),
-            "current_hp": self.current_hp,
-            "move_set": (
+            "pokemon": self.pkm.to_dict(),
+            "moves": (
                 [move.to_dict() for move in self.move_set]
                 if self.move_set is not None
                 else None
-            )
+            ),
+            "max_hp": self.current_hp
         }
+
+    def valid_move(self, input):
+        for move in self.move_set:
+            if move.name == input:
+                return (move, True)
+        return (None, False)
     
     def attack_to(self, target: BattlePokemon, move_name: str | None = None ):
  
-        
-        move = self.pkm.valid_move(move_name) 
+        move = self.valid_move(move_name) 
         if not move[1]:
-            return ( move_name, None, 0, target.current_hp)
+            return ( move_name, None, 0, target.)
         else:
             move = move[0]
             

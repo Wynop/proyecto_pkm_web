@@ -17,7 +17,6 @@ def can_hit(acc: int | None) -> bool:
     return random.random() * 100 < acc
 
 def calc_damage(move: Move, target):
-    
     if not can_hit(move.accuracy):
         return (0, False)
     

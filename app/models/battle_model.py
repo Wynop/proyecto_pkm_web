@@ -1,6 +1,6 @@
 from dataclasses import dataclass, asdict
 from app.models.pokemon_model import BattlePokemon
-from app.util.battle_util import calc_fastest
+from app.util.battle_util import calc_fastest, calc_damage
 import random
 
 
@@ -29,7 +29,8 @@ class _Turn:
     move: str
     hit: bool | None
     damage: int
-    remaining_hp: int
+    # Del defensor
+    remaining_hp: int  
 
     @classmethod
     def from_dict(cls, turn: dict):
@@ -78,19 +79,22 @@ class Battle:
             "winner": self.winner
         }
         
+    def current_hp(self, participant : int = 0):
+        if participant in (0, 1):
+            return next(
+                (turn.remaining_hp for turn in reversed(self.turns) if turn.attacker == (1 - participant)),
+                self.participants[participant].pkm.max_hp
+            )
+        else:
+            return None
+        
     def is_over(self):
-        if self.participants[0].pkm.current_hp == 0:
+        if self.current_hp(0) == 0:
             return (1,True)
-        elif self.participants[1].pkm.current_hp == 0:
+        elif self.current_hp(1) == 0:
             return (0,True)
 
         return (None, False)
-    
-    def current_hp(self, participant : int = 0):
-        if participant in (0, 1):
-            return self.participants[participant].pkm.current_hp
-        else:
-            return None
     
     def attack(self, move_name: str):
         bpkm0 = self.participants[0].pkm
@@ -105,8 +109,16 @@ class Battle:
             defender = self.participants[1 - attacker_id].pkm
 
             move = move_name if attacker_id == 0 else random.choice(self.participants[attacker_id].pkm.move_set).name
+            move = attacker.valid_move(move) 
 
-            turn = attacker.attack_to(defender, move)
+            if not move:
+                turn = ( move_name, None, 0, self.current_hp(1 - attacker_id))
+            else:
+                dmg = calc_damage(move, defender)
+
+            # turn = attacker.attack_to(defender, move)
+            
+
 
             self.turns.append(
                 _Turn(
@@ -122,9 +134,9 @@ class Battle:
             over = self.is_over()
             if over[1]:
                 self.winner = over[0]
-                return self
+
     
-        return self
+
         
     def log(self):
         battle_info = [
