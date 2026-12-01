@@ -3,7 +3,9 @@
   <div class="head">
     <div>
       <div class="bg-img-{{ pkm.types[0] }}"></div>
-      <h2>{{ pkm.name | capitalize }}</h2>
+      <h2>
+        {{ pkm.name | capitalize }}
+      </h2>
     </div>
     <h3 class=" bg-{{ pkm.types[0] }}">#{{ pkm.id }}</h3>
   </div>
@@ -15,8 +17,8 @@
       <img src="{{ pkm.sprites[2] }}" alt="{{ pkm.name }}" />
       <img src="{{ pkm.sprites[3] }}" alt="{{ pkm.name }}" />
       <figcaption>
-        <span>height: {{ pkm.height }}</span>
-        <span>weight: {{ pkm.weight }}</span>
+        <span>{{ pkm.height /10 }} m {{ pkm.weight / 10 }} Kg</span>
+        <span>{{pkm.categoria}}</span>
       </figcaption>
     </figure>
     <div class="stats">

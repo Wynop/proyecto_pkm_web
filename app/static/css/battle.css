@@ -52,7 +52,7 @@
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
-  overflow: hidden;
+  overflow: scroll;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(5, 1fr);

@@ -1,0 +1,121 @@
+{
+    "participants": [
+        {
+            "trainer": "aaa",
+            "pokemon": {
+                "id": 134,
+                "name": "vaporeon",
+                "types": [
+                    "water"
+                ],
+                "stats": {
+                    "hp": 130,
+                    "attack": 65,
+                    "defense": 60,
+                    "special-attack": 110,
+                    "special-defense": 95,
+                    "speed": 65
+                },
+                "moves": [
+                    {
+                        "name": "mud-slap",
+                        "url": "https://pokeapi.co/api/v2/move/189/",
+                        "accuracy": 100,
+                        "power": 20,
+                        "type": "ground"
+                    },
+                    {
+                        "name": "water-gun",
+                        "url": "https://pokeapi.co/api/v2/move/55/",
+                        "accuracy": 100,
+                        "power": 40,
+                        "type": "water"
+                    },
+                    {
+                        "name": "hyper-beam",
+                        "url": "https://pokeapi.co/api/v2/move/63/",
+                        "accuracy": 90,
+                        "power": 150,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "shadow-ball",
+                        "url": "https://pokeapi.co/api/v2/move/247/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "ghost"
+                    }
+                ],
+                "max_hp": 130
+            }
+        },
+        {
+            "trainer": "CPU",
+            "pokemon": {
+                "id": 470,
+                "name": "leafeon",
+                "types": [
+                    "grass"
+                ],
+                "stats": {
+                    "hp": 65,
+                    "attack": 110,
+                    "defense": 130,
+                    "special-attack": 60,
+                    "special-defense": 65,
+                    "speed": 95
+                },
+                "moves": [
+                    {
+                        "name": "hyper-voice",
+                        "url": "https://pokeapi.co/api/v2/move/304/",
+                        "accuracy": 100,
+                        "power": 90,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "headbutt",
+                        "url": "https://pokeapi.co/api/v2/move/29/",
+                        "accuracy": 100,
+                        "power": 70,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "mud-shot",
+                        "url": "https://pokeapi.co/api/v2/move/341/",
+                        "accuracy": 95,
+                        "power": 55,
+                        "type": "ground"
+                    },
+                    {
+                        "name": "seed-bomb",
+                        "url": "https://pokeapi.co/api/v2/move/402/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "grass"
+                    }
+                ],
+                "max_hp": 65
+            }
+        }
+    ],
+    "turns": [
+        {
+            "number": 1,
+            "attacker": 1,
+            "move": "headbutt",
+            "hit": true,
+            "damage": 53,
+            "remaining_hp": 77
+        },
+        {
+            "number": 2,
+            "attacker": 0,
+            "move": "hyper-beam",
+            "hit": true,
+            "damage": 73,
+            "remaining_hp": 0
+        }
+    ],
+    "winner": 0
+}

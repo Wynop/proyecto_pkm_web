@@ -1,5 +1,6 @@
 from dataclasses import dataclass, asdict
 from app.models.pokemon_model import BattlePokemon
+from app.models.move_model import Move
 from app.util.battle_util import calc_fastest, calc_damage
 import random
 
@@ -51,7 +52,7 @@ class _Turn:
 class Battle:
     participants: list[_Participants]
     turns: list[_Turn]
-    winner: str | None = None
+    winner: int | None = None
 
     @classmethod
     def from_dict(cls, btt: dict):
@@ -79,11 +80,11 @@ class Battle:
             "winner": self.winner
         }
         
-    def current_hp(self, participant : int = 0):
-        if participant in (0, 1):
+    def current_hp(self, pkm_id : int = 0):
+        if pkm_id in (0, 1):
             return next(
-                (turn.remaining_hp for turn in reversed(self.turns) if turn.attacker == (1 - participant)),
-                self.participants[participant].pkm.max_hp
+                (turn.remaining_hp for turn in reversed(self.turns) if turn.attacker == (1 - pkm_id)),
+                self.participants[pkm_id].pkm.max_hp
             )
         else:
             return None
@@ -95,8 +96,28 @@ class Battle:
             return (0,True)
 
         return (None, False)
-    
+
+    def log(self):
+        battle_info = [
+            {
+                "name": info.name,
+                "pkm": info.pkm.name
+            }
+            for info in self.participants
+        ]
+        output = [f'{battle_info[0].get('name')} y  {battle_info[0].get('pkm')} VS {battle_info[1].get('name')} y  {battle_info[1].get('pkm')}']
+        for turn in self.turns:
+            match turn.hit:
+                case True:
+                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} usó {turn.move} causando {turn.damage} pts de daño.')
+                case False:
+                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} usó {turn.move} pero el ataque ha fallado.')
+                case None:
+                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} no puede usar {turn.move}.')
+        return output
+
     def attack(self, move_name: str):
+    
         bpkm0 = self.participants[0].pkm
         bpkm1 = self.participants[1].pkm
 
@@ -105,20 +126,23 @@ class Battle:
         order = [0, 1] if fastest == 0 else [1, 0]
 
         for attacker_id in order:
+
+            if self.is_over()[1]:
+                return "over"
+            
             attacker = self.participants[attacker_id].pkm
             defender = self.participants[1 - attacker_id].pkm
+            def_hp = self.current_hp(1 - attacker_id)
 
-            move = move_name if attacker_id == 0 else random.choice(self.participants[attacker_id].pkm.move_set).name
+            move = move_name if attacker_id == 0 else random.choice(self.participants[attacker_id].pkm.moves).name
             move = attacker.valid_move(move) 
 
             if not move:
-                turn = ( move_name, None, 0, self.current_hp(1 - attacker_id))
+                turn = (move.name, None, 0, def_hp)
             else:
-                dmg = calc_damage(move, defender)
-
-            # turn = attacker.attack_to(defender, move)
-            
-
+                dmg = calc_damage(move, defender.types, def_hp)
+                hp = def_hp - dmg[0] if dmg[0] <= def_hp else 0 
+                turn = (move.name, dmg[1], dmg[0], hp)
 
             self.turns.append(
                 _Turn(
@@ -130,31 +154,7 @@ class Battle:
                     remaining_hp=turn[3]
                 )
             )
-            
+
             over = self.is_over()
             if over[1]:
                 self.winner = over[0]
-
-    
-
-        
-    def log(self):
-        battle_info = [
-            {
-                "name": info.name,
-                "pkm": info.pkm.pkm.name
-            }
-            for info in self.participants
-        ]
-        output = [f'{battle_info[0].get('name')} y  {battle_info[0].get('pkm')} VS {battle_info[0].get('name')} y  {battle_info[0].get('pkm')}']
-        for turn in self.turns:
-            match turn.hit:
-                case True:
-                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} usó {turn.move} causando {turn.damage} pts de daño.')
-                case False:
-                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} usó {turn.move} pero el ataque ha fallado.')
-                case None:
-                    output.append(f'Turno {turn.number}: {battle_info[turn.attacker].get('pkm')} no puede usar {turn.move}.')
-        return output
-
-    

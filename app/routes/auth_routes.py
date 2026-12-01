@@ -19,6 +19,7 @@ def login_requerido(func):
 
 @auth_bp.route("/", methods=["GET", "POST"])
 def index():
+    session.pop("battle", None)
     form = LoginForm()
     if request.method == "POST" and form.validate_on_submit():
         name = form.trainer.data.strip()

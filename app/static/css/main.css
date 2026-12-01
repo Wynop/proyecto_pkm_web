@@ -364,6 +364,10 @@ figcaption {
   color: #F1EBDD;
 }
 
+.f-red {
+  color: #EE8A75;
+}
+
 .disabled {
   opacity: 0.7;
   pointer-events: none;

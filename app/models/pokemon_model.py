@@ -16,12 +16,12 @@ class Pokemon:
     @property
     def categoria(self) -> str:
         categorias = {
-            "hp": "Tanque",
-            "attack": "Atacante físico",
-            "defense": "Defensor físico",
-            "special-attack": "Atacante especial",
-            "special-defense": "Defensor especial",
-            "speed": "Velocista"
+            "hp": "Tank",
+            "attack": "Attacker",
+            "defense": "Defender",
+            "special-attack": "Attacker",
+            "special-defense": "Defender",
+            "speed": "Speedster"
         }
 
         stat_max = max(self.stats, key=self.stats.get)
@@ -65,60 +65,50 @@ class Pokemon:
 class BattlePokemon:
 
     def __init__(self, pkm: Pokemon, move_set: list[Move] | None = None):
-        self.pkm = pkm
-        self.move_set = move_set
+        self.id = pkm.id
+        self.name = pkm.name
+        self.types = pkm.types
+        self.stats = pkm.stats
+        self.sprites = pkm.sprites
+        self.moves = move_set
         self.max_hp = pkm.stats.get("hp", 0)
 
     @classmethod
     def from_dict(cls, data: dict):
-        pokemon = Pokemon.from_dict(data["pokemon"])
-
         return cls(
-            pkm=pokemon,
-            max_hp=data["max_hp"],
-            move_set=[
+            id = data["id"],
+            name = data["name"],
+            types = data["types"],
+            stats = data["stats"],
+            sprites=list(data["sprites"].values()),
+            moves=[
                 Move(**move) for move in data["moves"]
-            ] if data.get("moves") is not None else None
+            ] if data.get("moves") is not None else None,
+            max_hp=data["max_hp"]
         )
+    
     def to_dict(self):
         return {
-            "pokemon": self.pkm.to_dict(),
+            "id": self.id,
+            "name": self.name,
+            "types": self.types,
+            "stats": self.stats,
             "moves": (
-                [move.to_dict() for move in self.move_set]
-                if self.move_set is not None
+                [move.to_dict() for move in self.moves]
+                if self.moves is not None
                 else None
             ),
-            "max_hp": self.current_hp
+            "max_hp": self.max_hp
         }
 
-    def valid_move(self, input):
-        for move in self.move_set:
+    def valid_move(self, input : str):
+        for move in self.moves:
             if move.name == input:
-                return (move, True)
-        return (None, False)
-    
-    def attack_to(self, target: BattlePokemon, move_name: str | None = None ):
- 
-        move = self.valid_move(move_name) 
-        if not move[1]:
-            return ( move_name, None, 0, target.)
-        else:
-            move = move[0]
-            
-        dmg = calc_damage(move, target)
-        
-        if dmg[1]:
-            target.get_damage(dmg[0])
-            return (move_name, True, dmg[0], target.current_hp)
-        else:
-            return (move_name, False, 0, target.current_hp)
-        
-            
-    def get_damage(self, damage):
-        self.current_hp = self.current_hp - damage
-        
-        if self.current_hp < 0:
-            self.current_hp = 0
+                return move
+        return None
+
+
+
     
 
         

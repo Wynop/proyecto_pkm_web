@@ -10,7 +10,7 @@ class BattleService:
         self.json_repository = json_repository 
 
 
-    def battle_random(self, pkm):
+    def battle_random(self, pkm : str):
         
         if not pkm:
             return ("You must enter a Pokémon name.", False)
@@ -33,7 +33,7 @@ class BattleService:
         while True:
             pkm_rand = random.choice(data)
         
-            if pkm_rand.name != battle_data[0].pkm.name:
+            if pkm_rand.name != battle_data[0].name:
                 battle_data.append(
                     BattlePokemon(
                         pkm=pkm_rand,
@@ -46,9 +46,10 @@ class BattleService:
 
     def play_turn(self, battle: Battle, move_name : str):
         if battle.winner is None:
-            return (battle.attack(move_name), True)
+            battle.attack(move_name)
+            return True
         else:
-            return (battle, False)
+            return False
 
     def battle_tojson(self, battle: Battle):
         self.json_repository.save_battle_json(battle)

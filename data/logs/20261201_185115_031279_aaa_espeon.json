@@ -1,0 +1,129 @@
+{
+    "participants": [
+        {
+            "trainer": "aaa",
+            "pokemon": {
+                "id": 196,
+                "name": "espeon",
+                "types": [
+                    "psychic"
+                ],
+                "stats": {
+                    "hp": 65,
+                    "attack": 65,
+                    "defense": 60,
+                    "special-attack": 130,
+                    "special-defense": 95,
+                    "speed": 110
+                },
+                "moves": [
+                    {
+                        "name": "take-down",
+                        "url": "https://pokeapi.co/api/v2/move/36/",
+                        "accuracy": 85,
+                        "power": 90,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "swift",
+                        "url": "https://pokeapi.co/api/v2/move/129/",
+                        "accuracy": null,
+                        "power": 60,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "psychic-noise",
+                        "url": "https://pokeapi.co/api/v2/move/917/",
+                        "accuracy": 100,
+                        "power": 75,
+                        "type": "psychic"
+                    },
+                    {
+                        "name": "stored-power",
+                        "url": "https://pokeapi.co/api/v2/move/500/",
+                        "accuracy": 100,
+                        "power": 20,
+                        "type": "psychic"
+                    }
+                ],
+                "max_hp": 65
+            }
+        },
+        {
+            "trainer": "CPU",
+            "pokemon": {
+                "id": 135,
+                "name": "jolteon",
+                "types": [
+                    "electric"
+                ],
+                "stats": {
+                    "hp": 65,
+                    "attack": 65,
+                    "defense": 60,
+                    "special-attack": 110,
+                    "special-defense": 95,
+                    "speed": 130
+                },
+                "moves": [
+                    {
+                        "name": "shock-wave",
+                        "url": "https://pokeapi.co/api/v2/move/351/",
+                        "accuracy": null,
+                        "power": 60,
+                        "type": "electric"
+                    },
+                    {
+                        "name": "hyper-beam",
+                        "url": "https://pokeapi.co/api/v2/move/63/",
+                        "accuracy": 90,
+                        "power": 150,
+                        "type": "normal"
+                    },
+                    {
+                        "name": "discharge",
+                        "url": "https://pokeapi.co/api/v2/move/435/",
+                        "accuracy": 100,
+                        "power": 80,
+                        "type": "electric"
+                    },
+                    {
+                        "name": "body-slam",
+                        "url": "https://pokeapi.co/api/v2/move/34/",
+                        "accuracy": 100,
+                        "power": 85,
+                        "type": "normal"
+                    }
+                ],
+                "max_hp": 65
+            }
+        }
+    ],
+    "turns": [
+        {
+            "number": 1,
+            "attacker": 1,
+            "move": "body-slam",
+            "hit": true,
+            "damage": 53,
+            "remaining_hp": 12
+        },
+        {
+            "number": 2,
+            "attacker": 0,
+            "move": "stored-power",
+            "hit": true,
+            "damage": 19,
+            "remaining_hp": 46
+        },
+        {
+            "number": 3,
+            "attacker": 1,
+            "move": "discharge",
+            "hit": true,
+            "damage": 28,
+            "remaining_hp": 0
+        }
+    ],
+    "winner": 1
+}

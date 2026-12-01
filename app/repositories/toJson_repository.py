@@ -11,7 +11,7 @@ class ToJsonRepository:
         path.mkdir(parents=True, exist_ok=True)
 
         trainer = input.participants[0].name
-        pokemon = input.participants[0].pkm.pkm.name
+        pokemon = input.participants[0].pkm.name
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
         file_path = path / f"{timestamp}_{trainer}_{pokemon}.json"

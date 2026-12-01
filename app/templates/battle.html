@@ -10,9 +10,9 @@
   <h2 class="goBack"><a class=" f-w" href="{{ url_for('auth_routes.index') }}">< exit </a></h2>
   <section class="screen">
     <div class="defPkm">
-        <span>{{ pkmDef.pkm.name | capitalize }}</span>
-        {% set maxHpDef = pkmDef.pkm.stats.hp %}
-        {% set hpPercent = (pkmDef.current_hp / maxHpDef * 100) if maxHpDef > 0 else 0 %}
+        <span>{{ pkmDef.name | capitalize }}</span>
+        {% set maxHpDef = pkmDef.stats.hp %}
+        {% set hpPercent = (pkmDef_hp / maxHpDef * 100) if maxHpDef > 0 else 0 %}
 
         {% if hpPercent < 30 %}
             {% set bgColor = "bg-fire" %}
@@ -24,14 +24,14 @@
 
         <div class="hpBar defHp">
             <div class="hpBar__fill {{ bgColor }}" style="width: {{ hpPercent }}%;"></div>
-            <span>{{ pkmDef.current_hp }} / {{ maxHpDef }} HP</span>
+            <span>{{ pkmDef_hp }} / {{ maxHpDef }} HP</span>
         </div>
     </div>
-    <img class="defSprite" src="{{pkmDef.pkm.sprites[0]}}" alt="{{ pkmDef.pkm.name }}">
+    <img class="defSprite" src="{{pkmDef.sprites[0]}}" alt="{{ pkmDef.name }}">
     <div class="atqPkm">
-        <span>{{ pkmAtq.pkm.name | capitalize }}</span>
-        {% set maxHp = pkmAtq.pkm.stats.hp %}
-        {% set hpPercent = (pkmAtq.current_hp / maxHp * 100) if maxHp > 0 else 0 %}
+        <span>{{ pkmAtq.name | capitalize }}</span>
+        {% set maxHp = pkmAtq.stats.hp %}
+        {% set hpPercent = (pkmAtq_hp / maxHp * 100) if maxHp > 0 else 0 %}
 
         {% if hpPercent < 30 %}
             {% set bgColor = "bg-fire" %}
@@ -43,10 +43,10 @@
 
         <div class="hpBar atqHp">
             <div class="hpBar__fill {{ bgColor }}" style="width: {{ hpPercent }}%;"></div>
-            <span>{{ pkmAtq.current_hp }} / {{ maxHp }} HP</span>
+            <span>{{ pkmAtq_hp }} / {{ maxHp }} HP</span>
         </div>
     </div>
-    <img class="atqSprite" src="{{pkmAtq.pkm.sprites[1]}}" alt="{{ pkmAtq.pkm.name }}">
+    <img class="atqSprite" src="{{pkmAtq.sprites[1]}}" alt="{{ pkmAtq.name }}">
   </section>
   <section class="msg">
     {% if msg %}
@@ -68,7 +68,7 @@
           {{ battle_form.submit() }}
       </form>
     {% else %}
-      {% for move in pkmAtq.move_set %}
+      {% for move in pkmAtq.moves %}
       <form action="{{ url_for('battle_routes.battle') }}" method="POST">
         <input type="hidden" name="move_name" value="{{ move.name }}">
         <button class="bg-{{move.type}}" type="submit" class="atqInfo">

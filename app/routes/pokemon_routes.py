@@ -14,6 +14,7 @@ pokemon_bp = Blueprint("pokemon_routes", __name__)
 @pokemon_bp.route("/pkm-list", methods=["GET", "POST"])
 @login_requerido
 def pkm_list():
+    session.pop("battle", None)
     battle_form = BattleForm(prefix="battle-")
     filter_form = PokemonFilterForm(prefix="filter-")
     battle_hidden_form = BattleFormHidden(prefix="hidden-")
@@ -97,4 +98,5 @@ def pkm_list():
 @pokemon_bp.route("/pkm/<int:id>")
 @login_requerido
 def pkm_data(id):
+    session.pop("battle", None)
     return render_template("pkmData.html", pkm=POKEMON_SERVICE.get_pkm_id(id))

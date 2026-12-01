@@ -95,43 +95,39 @@ Además, se utiliza un decorador de autenticación (`login_requerido`) para rest
 ```text
 proyecto_pkm_web/
 ├── app/
-│   ├── forms/
-│   │   ├── auth_form.py
-│   │   └── pokemon_form.py
-│   ├── models/
-│   │   ├── move_model.py
-│   │   └── pokemon_model.py
-│   ├── repositories/
-│   │   └── pokemon_repository.py
-│   ├── services/
-│   │   ├── pokemon_service.py
-│   │   └── battle_service.py
-│   ├── routes/
-│   │   ├── auth_routes.py
-│   │   ├── pokemon_routes.py
-│   │   └── battle_routes.py
 │   ├── config/
-│   │   ├── config.py
-│   │   ├── constants.py
-│   │   └── deps.py
-│   ├── templates/
-│   │   ├── _base.html
-│   │   ├── index.html
-│   │   ├── pkmList.html
-│   │   ├── pkmData.html
-│   │   └── battle.html
+│   ├── forms/
+│   ├── models/
+│   ├── repositories/
+│   ├── routes/
+│   ├── services/
 │   ├── static/
-│   │   ├── css/
-│   │   ├── scss/
-│   │   ├── js/
-│   │   └── ...
+│   ├── templates/
+│   ├── util/
 │   └── main.py
 ├── data/
-│   └── pokemons-eeveelutions.json
+│   └── logs/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
+## Sistema de batallas
+
+El sistema permite realizar combates por turnos entre un Pokémon seleccionado por el jugador y un rival aleatorio controlado por la CPU. Cada Pokémon dispone de cuatro movimientos seleccionados aleatoriamente.
+
+### Estructura y funcionamiento
+
+- **`pokemon_model.py` — BattlePokemon:** adapta el modelo `Pokemon` al sistema de combate, almacenando sus estadísticas, tipos, movimientos disponibles y vida máxima. También permite validar los movimientos seleccionados.
+- **`battle_model.py` — Battle:** gestiona los participantes, el historial de turnos, la vida restante y el ganador. Controla el orden de ataque, registra los resultados y genera los mensajes del combate.
+- **`battle_service.py` — BattleService:** se encarga de seleccionar al rival aleatorio, preparar los Pokémon, ejecutar los turnos y exportar las batallas a JSON.
+- **`battle_routes.py`:** gestiona las peticiones GET y POST, mantiene el estado de la batalla en la sesión y proporciona los datos a la plantilla Jinja2. Utiliza el patrón POST/Redirect/GET para evitar la repetición de ataques al recargar la página.
+- **`battle_util.py`:** contiene las funciones auxiliares para calcular el daño, la precisión, la efectividad de los tipos y el orden de ataque según la velocidad.
+
+### Mecánica de combate
+
+En cada ronda, el Pokémon más rápido ataca primero. El jugador selecciona su movimiento y la CPU elige uno aleatoriamente. El daño se calcula teniendo en cuenta la potencia, la precisión, la efectividad de los tipos y un componente aleatorio.
+
+La vida restante se obtiene directamente del historial de turnos, evitando almacenar información redundante. La batalla finaliza cuando uno de los Pokémon llega a 0 HP, registrando al ganador y exportando el combate a un archivo JSON.
 
 ## Instalación
 
